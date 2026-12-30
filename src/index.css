@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0c1020;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+}
+
+/* Custom comic / anime UI keyframes */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes pulseGo {
+  0%, 100% { transform: translateX(0px) scale(1); opacity: 0.95; }
+  50% { transform: translateX(10px) scale(1.08); opacity: 1; }
+}
+
+@keyframes cutInSlide {
+  0% { transform: translateX(-110%) skewX(-12deg); opacity: 0; }
+  14% { transform: translateX(0%) skewX(-12deg); opacity: 1; }
+  82% { transform: translateX(2%) skewX(-12deg); opacity: 1; }
+  100% { transform: translateX(120%) skewX(-12deg); opacity: 0; }
+}
+
+@keyframes rhythmRing {
+  0% { transform: scale(1.75); opacity: 0.25; }
+  75% { transform: scale(1.0); opacity: 1; }
+  100% { transform: scale(0.82); opacity: 0; }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.92); opacity: 0.72; }
+  65% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmerSweep {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.animate-pulse-go {
+  animation: pulseGo 0.85s ease-in-out infinite;
+}
+
+.animate-cut-in {
+  animation: cutInSlide 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop-in {
+  animation: popIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.comic-outline {
+  text-shadow:
+    -2px -2px 0 #1f1629,
+     2px -2px 0 #1f1629,
+    -2px  2px 0 #1f1629,
+     2px  2px 0 #1f1629,
+     0px  4px 0 #1f1629;
+}
+
+.comic-outline-sm {
+  text-shadow:
+    -1.5px -1.5px 0 #1f1629,
+     1.5px -1.5px 0 #1f1629,
+    -1.5px  1.5px 0 #1f1629,
+     1.5px  1.5px 0 #1f1629;
+}
+
+.comic-card {
+  border: 3px solid #24192e;
+  box-shadow: 0 6px 0 #24192e, 0 12px 24px rgba(10, 12, 28, 0.45);
+}
+
+.comic-card-sm {
+  border: 2.5px solid #24192e;
+  box-shadow: 0 4px 0 #24192e;
+}
